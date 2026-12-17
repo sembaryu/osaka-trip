@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大阪旅行のしおり</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 朝→夜へ色が移る一枚のしおり。配色は両テーマ共通 */
+:root{color-scheme:light;--ink:#2a1230;--night:#2b1238;--pink:#ff5c7a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:#2b1238;color:var(--ink);font:500 16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,4.4vw,40px)}
+h2 span{display:inline-block}
+h3{font-size:18px;font-weight:900;line-height:1.45;margin:0}
+p{margin:0}
+a{color:inherit;font-weight:700;text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.band{padding:clamp(36px,5vw,64px) max(5vw,16px)}
+.in{max-width:1080px;margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#ffb08f;padding:0;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1240px;align-items:end}
+.hero .t{padding:clamp(32px,5vw,64px) 20px clamp(32px,5vw,64px) max(5vw,16px);align-self:center}
+h1{font-size:clamp(36px,6vw,52px)}
+.hero p{margin-top:16px;font-size:17px;max-width:24em}
+.hero svg{display:block;width:100%;height:auto}
+.hero #hint{font-weight:700}.dark #hint{display:none}#hit{cursor:pointer}
+.hero{transition:background 1.6s}#sun{transition:transform 1.6s ease-in}#hit{outline-offset:-4px}#stars,#win{opacity:0;transition:opacity 1s 1.2s}
+.dark{background:#3b1a55;color:#fff1f4}.dark #sun{transform:translateY(260px)}.dark #stars,.dark #win{opacity:1}
+#q{outline:0}#q[hidden]{display:none}#f{margin-top:18px}#f label{font-weight:700}#f div{display:flex;gap:10px;margin-top:6px;max-width:340px}
+#f input,#f button{font:700 17px/1.2 "Zen Kaku Gothic New",sans-serif;min-height:48px;border-radius:10px;border:2px solid #fff1f4;padding:8px 14px}
+#f input{flex:1;background:#fff;color:#2a1230}#f button{background:#ff5c7a;color:#2a1230;cursor:pointer;flex:none}#ask details{border-bottom:1px solid #fff1f455;max-width:340px}#ask form{margin-bottom:14px}#ask summary{min-height:44px;padding:8px 0;font-weight:700;cursor:pointer}#ask details p{margin:0 0 12px;font-size:16px}
+#r:empty{display:none}#r{font-weight:700}
+.won{background:#24104a}.won #r{font:400 clamp(24px,4vw,34px)/1.3 "Dela Gothic One",sans-serif;color:#ffe27a}.dark #us{fill:#fff0cf}
+#fin .l{fill:none;stroke:#ffe9b8;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:dr 1.8s 2.4s both}
+#fin .d{fill:#fff;animation:pop .6s 1.6s both}#fin .b{transform-box:fill-box;transform-origin:center;animation:bu 1.3s both cubic-bezier(.1,.8,.3,1)}
+#win .c{animation:pop .5s both}
+@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes pop{from{opacity:0}}@keyframes bu{from{transform:scale(0);opacity:0}}
+@media(max-width:620px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .t{padding-bottom:8px;padding-right:16px}}
+</style>
+<header class="hero" id="hero"><div class="in">
+<div class="t"><h1>大阪旅行の<br>しおり</h1>
+<p>心斎橋で謎を解いて食べ歩き、中之島で科学とアート、最後は梅田の夜景へ。</p>
+<p id="hint">しおりの最後に、謎がひとつ待っています。</p>
+<div id="q" hidden tabindex="-1"><div id="ask">
+<form id="f"><label for="a">合言葉(ひらがな4文字)</label><div><input id="a" autocomplete="off" maxlength="12"><button>答える</button></div></form>
+<details><summary>ヒント1</summary><p>あかりと同じ色の欄が、しおりの中にあります。白いあかりは、夜の欄です。</p></details><details><summary>ヒント2</summary><p>その欄の見出しを、ひらがなで書いてみましょう。</p></details></div><p id="r" role="status"></p></div></div>
+<svg id="art" viewBox="0 0 560 400" role="img" aria-label="夕暮れの梅田スカイビルのイラスト">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe0c2"/><stop offset="1" stop-color="#f2838b"/></linearGradient>
+<linearGradient id="h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d3f74"/><stop offset="1" stop-color="#6a2c63"/></linearGradient></defs>
+<g id="fin"></g><g id="stars" fill="#fff0cf"></g><circle id="sun" cx="120" cy="205" r="74" fill="#fff0cf"/>
+<path d="M0 250h50v-34h44v54h40v-84h52v70h44v-32h60v60h60v-90h50v50h60v-34h50v60h50v130H0z" fill="#f08a7c"/>
+<path d="M0 312h70v-40h56v30h60v-46h30v144H0zM430 400V262h50v34h80v104z" fill="#c9566f"/>
+<path d="M180 92h82v308h-82z" fill="url(#g)"/><path d="M350 92h82v308h-82z" fill="url(#g)"/>
+<path d="M238 92h24v308h-24zM408 92h24v308h-24z" fill="#b9496c"/>
+<g stroke="#b9496c" stroke-width="2" opacity=".55"><path d="M180 150h58M180 176h58M180 202h58M180 228h58M180 254h58M180 280h58M180 306h58M180 332h58M180 358h58M350 150h58M350 176h58M350 202h58M350 228h58M350 254h58M350 280h58M350 306h58M350 332h58M350 358h58M199 124v276M219 124v276M369 124v276M389 124v276"/></g>
+<g id="win"></g>
+<path fill-rule="evenodd" d="M168 62h276v62H168zM262 93a44 25 0 1 0 88 0a44 25 0 1 0-88 0z" fill="url(#h)"/>
+<path d="M168 62h276v7H168z" fill="#ffd9b8"/>
+<path d="M276 124l34 82M290 124l34 82M336 124l-30 82M350 124l-30 82" stroke="#6a2c63" stroke-width="4"/>
+<path d="M262 206h88v10h-88z" fill="#6a2c63"/>
+<g id="us" fill="#2b1238"><circle cx="300" cy="50" r="4"/><path d="M296 55h8v8h-8z"/><circle cx="314" cy="49" r="4"/><path d="M310 54h8v9h-8z"/></g>
+<path d="M0 378c90-22 170-10 270-6s200-20 290-2v30H0z" fill="#2b1238"/>
+<circle id="hit" cx="120" cy="195" r="84" fill="transparent" role="button" tabindex="0" aria-label="夕日"/>
+</svg></div></header>
+
+<style>
+.slot .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 48px}
+.time{font-weight:900;font-size:18px;margin-bottom:6px}
+.slot ul{margin:0;padding:0;list-style:none}
+.slot li{padding:12px 0;border-top:1px solid currentColor}
+.slot li:last-child{border-bottom:1px solid currentColor}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px}.links a{display:inline-flex;align-items:center;min-height:44px}
+.shop{font-size:22px;margin-bottom:10px}.two{margin-top:28px}
+.lead{margin-top:14px;max-width:30em}
+.am{background:#bfe6f2}.noon{background:#ff7a5c}.pm{background:#f7c6d4}.pm2{background:#d9a3cf}.night{background:#2b1238;color:#fff1f4}
+.move{background:#fff;padding-block:18px}.move .in{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}.move b{font-weight:900}
+@media(max-width:700px){.slot .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band slot am"><div class="in">
+<div><p class="time">午前　10時ごろ〜12時半ごろ</p><h2><span>リアル</span><span>脱出ゲーム</span></h2>
+<p class="lead">ゆとりをもって、開演10分前までに受付へ。遅れると参加できないことがあります。心斎橋店か南堀江店のどちらかで、所要は約2時間、謎解きの制限時間は60分です。</p></div>
+<div><h3 class="shop">大阪心斎橋店</h3><ul>
+<li><h3>1/11まで　葬送のフリーレン『魔族潜む村からの脱出』</h3>1〜4人での参加がおすすめ</li>
+<li><h3>1/15〜1/24　『惑星オリオンからの脱出』</h3>リバイバル公演</li>
+<li><h3>1/29〜3/22　クトゥルフ神話『混沌這い寄る教団からの脱出』</h3>東京ではチケット完売日も出た人気公演</li>
+<li>1/12〜1/14と1/25〜1/28は公演の予定なし</li>
+<li>西心斎橋2-11-30 ブルータスビル6F。心斎橋駅から徒歩5分</li></ul>
+<div class="links"><a href="https://realdgame.jp/ajito/osaka/">公演とチケット</a><a href="https://www.google.com/maps/search/?api=1&query=リアル脱出ゲーム大阪心斎橋店">地図</a></div>
+<h3 class="shop two">大阪南堀江店</h3><ul>
+<li><h3>1/11まで　『さよなら、僕らのマジックアワー』</h3>リバイバル公演。約110分</li>
+<li>1/12以降の公演は未発表(12月16日時点)</li>
+<li>南堀江1-16-11</li></ul>
+<div class="links"><a href="https://realdgame.jp/ajito/minamihorie/">公演とチケット</a><a href="https://www.google.com/maps/search/?api=1&query=リアル脱出ゲーム大阪南堀江店">地図</a></div></div></div>
+</div></section>
+
+<section class="band slot noon"><div class="in">
+<div><p class="time">お昼　12時半ごろ〜14時ごろ</p><h2>心斎橋で食べ歩き</h2>
+<p class="lead">うまいものを少しずつ買って、何軒か回るのがおすすめです。心斎橋店のすぐそば、アメリカ村からスタート。</p></div>
+<div><ul>
+<li><h3>甲賀流 本店</h3>アメリカ村のたこ焼き店。定番はソースマヨ、歩きながらなら「たこせん」。西心斎橋2-18-4</li>
+<li><h3>だいげん アメリカ村店</h3>「ピザボール」や「ネギチーズせん」など、変わり種のたこ焼きがそろう店</li>
+<li><h3>心斎橋筋商店街から道頓堀へ</h3>豚まんやスイーツも食べたいときはこちらへ</li></ul>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=甲賀流本店 アメリカ村">甲賀流の地図</a><a href="https://www.google.com/maps/search/?api=1&query=だいげん アメリカ村店">だいげんの地図</a></div></div>
+</div></section>
+
+<div class="band move"><div class="in"><b>移動</b><span>四ツ橋駅 → 肥後橋駅(Osaka Metro四つ橋線で2駅)→ 科学館まで徒歩約7分</span></div></div>
+
+<section class="band slot pm"><div class="in">
+<div><p class="time">午後　14時半ごろ〜</p><h2>大阪市立科学館</h2>
+<p class="lead">ひと息つくならプラネタリウム。約45分で、途中入場はできません。15時の回を先に押さえると、美術館の時間も残せます。</p></div>
+<div><ul>
+<li><h3>9:30〜17:00</h3>展示場の入場は16:30まで。プラネタリウムの最終投影は16:00から(土日祝は17:00の回もあり)</li>
+<li>Webチケットは来館の7日前から。プラネタリウムは開演1時間前まで購入でき、支払いはカードのみ</li>
+<li>休館は月曜(祝日の場合は翌平日)と年末年始</li></ul>
+<div class="links"><a href="https://www.sci-museum.jp/info/guide/">案内とチケット</a><a href="https://www.google.com/maps/search/?api=1&query=大阪市立科学館">地図</a></div></div>
+</div></section>
+
+<section class="band slot pm2"><div class="in">
+<div><p class="time">時間があれば　科学館のとなり</p><h2>国立国際美術館</h2>
+<p class="lead">おとなりの科学館から歩いてすぐ。ふだんは17時閉館、入場は16時半まで。</p></div>
+<div><ul>
+<li><h3>コレクション2「歴史化する現代」</h3>3/22まで</li>
+<li><h3>特別展「コトバの重なる場所」</h3>3/14まで。この展覧会の券でコレクション展も見られます</li>
+<li>休館は月曜(1/11、3/22は開館)と1/12。年末年始の休みは1/4まで</li></ul>
+<div class="links"><a href="https://www.nmao.go.jp/">公式サイト</a><a href="https://www.google.com/maps/search/?api=1&query=国立国際美術館 大阪">地図</a></div></div>
+</div></section>
+
+<div class="band move"><div class="in"><b>移動</b><span>肥後橋駅 → 西梅田駅(四つ橋線で1駅)→ JR大阪駅の中央北口側へ。そこから徒歩約7分</span></div></div>
+
+<section class="band slot night"><div class="in">
+<div><p class="time">夜</p><h2><span>梅田</span><span>スカイビル</span> <span>空中庭園展望台</span></h2>
+<p class="lead">せっかくの夜景、ごゆっくり。</p></div>
+<div><ul>
+<li><h3>9:30〜22:30(最終入場22:00)</h3>定休日なし</li>
+<li>大淀中1-1-88 梅田スカイビル39・40階と屋上</li></ul>
+<div class="links"><a href="https://www.skybldg.co.jp/">公式サイト</a><a href="https://www.google.com/maps/search/?api=1&query=梅田スカイビル 空中庭園展望台">地図</a></div></div>
+</div></section>
+
+<style>.ex{background:#ffcf4d}</style>
+<section class="band slot ex"><div class="in">
+<div><p class="time">おまけ</p><h2><span>スカイビルの</span><span>まわり</span></h2></div>
+<div><ul>
+<li><h3>うめきたのイルミネーション</h3>2/28まで、毎日17:00〜24:00。約51万球のシャンパンゴールドの光。大阪駅からスカイビルへ歩く途中に寄れます</li>
+<li><h3>滝見小路(地下1階)</h3>昭和の大阪の町並みを再現した食堂街。21時ごろに閉まる店が多いので、夕食は展望台より先がおすすめ
+<ul class="sh"><li><b>お好み焼き きじ</b>　11:30〜21:00、木曜休み</li><li><b>串の坊</b>(串カツ)　夜は17:00〜22:00</li><li><b>芭蕉庵</b>(和菓子・カフェ)　11:00〜20:00</li></ul></li>
+<li><h3>絹谷幸二 天空美術館(27階)</h3>3D映像で絵の中に飛び込める美術館。10:00〜18:00、金・土・祝前日は20:00まで(入館は30分前まで)。火曜休み(祝日の場合は翌平日)</li></ul>
+<div class="links"><a href="https://www.grandfront-osaka.jp/">イルミネーション</a><a href="https://hitosara.com/areaguide/umedaskybldg/">滝見小路のお店</a><a href="https://www.kinutani-tenku.jp/">天空美術館</a><a href="https://www.google.com/maps/search/?api=1&query=うめきた公園">うめきた公園の地図</a></div></div>
+</div></section>
+<style>.slot .sh{margin-top:8px}.slot .sh li{border:0;padding:2px 0}</style>
+
+<style>footer{color:#f0d3de;font-size:14px;border-top:1px solid #fff1f433}</style>
+<style>
+.nazo{background:#fff}.nazo svg{display:block;width:100%;max-width:760px;height:auto;margin:24px 0}
+.nazo p{max-width:34em}.nazo details{border-top:1px solid #2a123055;max-width:760px}.nazo details:last-child{border-bottom:1px solid #2a123055}
+.nazo summary{min-height:48px;padding:10px 0;font-weight:700;cursor:pointer}.nazo details p{padding-bottom:14px}
+</style>
+<section class="band nazo"><div class="in"><h2>夜のはじめかた</h2>
+<svg viewBox="0 0 600 152" role="img" aria-label="水色、朱色、桃色、薄紫、濃い紫の5枚の紙が左から右へ並ぶ。どの紙も、太い見出しの下にある文章の、最初の1文字だけが「？」になっている。"><g transform="translate(0 0)"><rect x="1" y="1" width="102" height="150" rx="10" fill="#bfe6f2" stroke="#2a1230" stroke-width="2"/><g fill="#2a1230"><rect x="12" y="16" width="34" height="5" rx="2.5" opacity=".55"/><rect x="12" y="29" width="76" height="13" rx="3"/><g opacity=".4"><rect x="50" y="72" width="40" height="7" rx="3.5"/><rect x="12" y="104" width="78" height="7" rx="3.5"/><rect x="12" y="120" width="78" height="7" rx="3.5"/><rect x="12" y="136" width="44" height="7" rx="3.5"/></g></g><rect x="10" y="58" width="34" height="34" rx="6" fill="#fff" stroke="#c4143f" stroke-width="3.5"/><text x="27" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#c4143f">？</text></g><path d="M108 76h9m-4-5l5 5l-5 5" fill="none" stroke="#2a1230" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(124 0)"><rect x="1" y="1" width="102" height="150" rx="10" fill="#ff7a5c" stroke="#2a1230" stroke-width="2"/><g fill="#2a1230"><rect x="12" y="16" width="34" height="5" rx="2.5" opacity=".55"/><rect x="12" y="29" width="76" height="13" rx="3"/><g opacity=".4"><rect x="50" y="72" width="40" height="7" rx="3.5"/><rect x="12" y="104" width="78" height="7" rx="3.5"/><rect x="12" y="120" width="78" height="7" rx="3.5"/><rect x="12" y="136" width="44" height="7" rx="3.5"/></g></g><rect x="10" y="58" width="34" height="34" rx="6" fill="#fff" stroke="#c4143f" stroke-width="3.5"/><text x="27" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#c4143f">？</text></g><path d="M232 76h9m-4-5l5 5l-5 5" fill="none" stroke="#2a1230" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(248 0)"><rect x="1" y="1" width="102" height="150" rx="10" fill="#f7c6d4" stroke="#2a1230" stroke-width="2"/><g fill="#2a1230"><rect x="12" y="16" width="34" height="5" rx="2.5" opacity=".55"/><rect x="12" y="29" width="76" height="13" rx="3"/><g opacity=".4"><rect x="50" y="72" width="40" height="7" rx="3.5"/><rect x="12" y="104" width="78" height="7" rx="3.5"/><rect x="12" y="120" width="78" height="7" rx="3.5"/><rect x="12" y="136" width="44" height="7" rx="3.5"/></g></g><rect x="10" y="58" width="34" height="34" rx="6" fill="#fff" stroke="#c4143f" stroke-width="3.5"/><text x="27" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#c4143f">？</text></g><path d="M356 76h9m-4-5l5 5l-5 5" fill="none" stroke="#2a1230" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(372 0)"><rect x="1" y="1" width="102" height="150" rx="10" fill="#d9a3cf" stroke="#2a1230" stroke-width="2"/><g fill="#2a1230"><rect x="12" y="16" width="34" height="5" rx="2.5" opacity=".55"/><rect x="12" y="29" width="76" height="13" rx="3"/><g opacity=".4"><rect x="50" y="72" width="40" height="7" rx="3.5"/><rect x="12" y="104" width="78" height="7" rx="3.5"/><rect x="12" y="120" width="78" height="7" rx="3.5"/><rect x="12" y="136" width="44" height="7" rx="3.5"/></g></g><rect x="10" y="58" width="34" height="34" rx="6" fill="#fff" stroke="#c4143f" stroke-width="3.5"/><text x="27" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#c4143f">？</text></g><path d="M480 76h9m-4-5l5 5l-5 5" fill="none" stroke="#2a1230" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(496 0)"><rect x="1" y="1" width="102" height="150" rx="10" fill="#2b1238" stroke="#2a1230" stroke-width="2"/><g fill="#fff1f4"><rect x="12" y="16" width="34" height="5" rx="2.5" opacity=".55"/><rect x="12" y="29" width="76" height="13" rx="3"/><g opacity=".4"><rect x="50" y="72" width="40" height="7" rx="3.5"/><rect x="12" y="104" width="78" height="7" rx="3.5"/><rect x="12" y="120" width="78" height="7" rx="3.5"/><rect x="12" y="136" width="44" height="7" rx="3.5"/></g></g><rect x="10" y="58" width="34" height="34" rx="6" fill="#fff" stroke="#c4143f" stroke-width="3.5"/><text x="27" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#c4143f">？</text></g></svg>
+<p>「？」に入る5文字のとおりにすると、夜がはじまります。</p>
+<div style="margin-top:20px"><details><summary>ヒント1</summary><p>5枚の紙の色に、見覚えはありませんか。</p></details>
+<details><summary>ヒント2</summary><p>太い線は見出し、細い線はその下の説明文です。</p></details></div>
+</div></section>
+
+<footer class="band"><div class="in">時間割は移動を含めたおおよその目安です。営業時間や公演は2026年12月16日に確認しました。お出かけ前に各公式サイトもご確認ください。<br></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const D=[31727,23497,11415,31695];
+let w='';
+D.forEach((b,i)=>{for(let k=0;k<15;k++)if(b>>(14-k)&1)w+=`<rect x="${(i<2?182:352)+k%3*18.5}" y="${128+(i%2)*124+(k/3|0)*22}" width="17" height="20" fill="${['#bfe6f2','#ff7a5c','#f7c6d4','#fff'][i]}"/>`});
+$('win').innerHTML='<path d="M180 124h58v250h-58zM350 124h58v250h-58z" fill="#5a2a66"/>'+w;
+$('stars').innerHTML=[[30,40],[70,96],[128,38],[112,150],[150,118],[470,40],[520,90],[462,130],[534,168],[500,26],[26,170]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3+1.5}"/>`).join('');
+const go=()=>{if($('hero').classList.contains('dark'))return;$('hero').classList.add('dark');$('q').hidden=false;$('art').setAttribute('aria-label','夜の梅田スカイビル。窓あかりが、左の塔に水色の8と朱色の4、右の塔に桃色の1と白の9を描いている。');$('hit').remove();$('q').focus({preventScroll:true})};
+$('hit').addEventListener('click',go);
+$('hit').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+const H=t=>{let x=2166136261;for(const c of t)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;return x};
+// 正解後の絵:空が広がり、花火と、旅の思い出の星座(鍵・たこ焼き・土星・額縁)が浮かぶ
+const burst=(x,y,r,c,c2,t)=>{let o='';for(let i=0;i<20;i++){const a=i*Math.PI/10,q=i%2?r:r*.72,X=Math.cos(a),Y=Math.sin(a);o+=`<path d="M${x+X*r*.22} ${y+Y*r*.22}L${x+X*q*.9} ${y+Y*q*.9}" stroke="${i%2?c:c2}" stroke-width="3" stroke-linecap="round"/><circle cx="${x+X*q}" cy="${y+Y*q}" r="3.4" fill="${i%2?c2:c}"/>`}return `<g class="b" style="animation-delay:${t}s">${o}</g>`};
+const line=(d,pts)=>`<path class="l" pathLength="1" d="${d}"/>`+pts.map(([x,y])=>`<circle class="d" cx="${x}" cy="${y}" r="4.5"/>`).join('');
+const ring=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+const win=()=>{
+ $('hero').classList.add('won');$('ask').hidden=true;$('r').textContent='謎解き成功！';
+ let f='';for(let i=0;i<46;i++)f+=`<circle class="d" cx="${(i*137)%556+2}" cy="${-268+(i*89)%330}" r="${i%3*.6+.9}"/>`;
+ f+=burst(210,-62,78,'#ff5c7a','#ffc2cf',.5)+burst(364,-92,92,'#5fe0d2','#fff0cf',.9)+burst(500,44,54,'#ffcf4d','#ff8f6b',1.3)+burst(72,92,60,'#c79bff','#ffd9f2',1.1);
+ f+=line(ring(70,-196,28)+'M98 -196H176M150 -196V-172M172 -196V-168',[[70,-224],[42,-196],[70,-168],[98,-196],[150,-172],[172,-168]]);
+ f+=line(ring(252,-212,20)+ring(294,-212,20)+ring(336,-212,20)+'M212 -212H232M356 -212H384',[[212,-212],[252,-232],[294,-232],[336,-232],[384,-212]]);
+ f+=line(ring(478,-186,28)+'M452 -174C404 -150 420 -138 484 -166S556 -222 504 -198',[[478,-214],[450,-186],[478,-158],[426,-147],[536,-212]]);
+ f+=line('M26 -86H112V-18H26ZM38 -30L60 -58L76 -40L88 -52L100 -30',[[26,-86],[112,-86],[112,-18],[26,-18],[60,-58],[88,-52]]);
+ $('fin').innerHTML=f;
+ const C=['#fff3b0','#ff8fa3','#7fe7da','#ffcf4d','#d7b5ff'];let c='<path d="M180 124h58v250h-58zM350 124h58v250h-58z" fill="#5a2a66"/>';
+ for(const x of [182,352])for(let k=0;k<33;k++)c+=`<rect class="c" style="animation-delay:${((k/3|0)*.07).toFixed(2)}s" x="${x+k%3*18.5}" y="${128+(k/3|0)*22}" width="17" height="20" fill="${C[(k*2+(k/3|0))%5]}"/>`;
+ $('win').innerHTML=c;
+ $('us').insertAdjacentHTML('beforeend','<path d="M297 57l-7-9M303 57l4-9M311 56l-3-8M317 56l7-9" stroke="#fff0cf" stroke-width="2.5" stroke-linecap="round"/>');
+ const A=$('art');A.setAttribute('aria-label','花火と星座が輝く、梅田スカイビルの夜空のイラスト');
+ const set=k=>A.setAttribute('viewBox',`0 ${-270*k} 560 ${400+270*k}`),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(still){set(1);A.scrollIntoView({block:'center'});return}
+ const t0=performance.now(),step=n=>{const u=Math.min(1,Math.max(0,(n-t0)/1200));set(1-(1-u)**3);if(u<1)requestAnimationFrame(step);else A.scrollIntoView({block:'center',behavior:'smooth'})};requestAnimationFrame(step);
+};
+$('f').addEventListener('submit',e=>{e.preventDefault();
+ const t=$('a').value.normalize('NFKC').replace(/\s/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+ if([523593446,1071044026].includes(H(t)))win();else $('r').textContent=t?'まだ、夜は静かなままです。':'';
+});
+}
+</script>
+</body>
+</html>
